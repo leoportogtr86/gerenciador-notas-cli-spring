@@ -4,11 +4,13 @@ import com.porto.gerenciadornotascli.model.Note;
 import com.porto.gerenciadornotascli.service.NoteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.util.Scanner;
 
 @Component
+@ConditionalOnProperty(name = "app.cli.enabled", havingValue = "true", matchIfMissing = true)
 public class NoteManagerCLI implements CommandLineRunner {
 
     @Autowired
